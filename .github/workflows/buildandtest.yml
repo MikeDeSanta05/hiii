@@ -1,14 +1,17 @@
 name: hello world Build and Test
 
 on : 
-  workflow_dispatch
+  push: 
+    branches: [main]
 
 jobs:
     py:
-        runs-on: windows-latest
+        runs-on: ubuntu-latest
         steps:
           - name: build
-            run: python -m hii.py
+            run: python -m hii
+           
           - name: testing
-            run: pytest
+            
+            run: python hii.py
                
